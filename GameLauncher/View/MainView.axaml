@@ -1,0 +1,192 @@
+﻿<UserControl x:Class="GameLauncher.View.MainView"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:design="using:GameLauncher.Design"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:property="using:GameLauncher.AttachedPropertys"
+             xmlns:vm="using:GameLauncher.ViewModel"
+             Width="1100"
+             Height="600"
+             d:DataContext="{x:Static design:DesignData.MainViewModel}"
+             d:DesignHeight="600"
+             d:DesignWidth="1100"
+             x:DataType="vm:MainViewModel"
+             mc:Ignorable="d">
+
+    <Border Padding="20"
+            Background="#F3F3F3"
+            CornerRadius="20">
+
+        <Grid RowDefinitions="Auto,Auto,Auto,*"
+              RowSpacing="20">
+
+            <!--  First Colum  -->
+            <Grid Grid.Row="0"
+                  ColumnDefinitions="*,*,*">
+                <TextBlock Grid.Column="0"
+                           FontWeight="Bold"
+                           Foreground="Black"
+                           Text="Game" />
+
+                <TextBox Grid.Column="1"
+                         VerticalContentAlignment="Center"
+                         Classes="SearchBox"
+                         PlaceholderText="Search.."
+                         TextChanged="TextBox_OnTextChanged">
+                    <TextBox.InnerLeftContent>
+                        <PathIcon Width="18"
+                                  Height="18"
+                                  Margin="8,0,4,0"
+                                  Data="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"
+                                  Foreground="#888888" />
+                    </TextBox.InnerLeftContent>
+                </TextBox>
+
+                <StackPanel Grid.Column="2"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center"
+                            Orientation="Horizontal"
+                            Spacing="10">
+                    <TextBlock FontWeight="Black"
+                               Foreground="Black"
+                               Text="{Binding CurrentTime}" />
+                    <TextBlock FontFamily="{DynamicResource FontAwesome}"
+                               FontWeight="Black"
+                               Foreground="Black"
+                               Text="&#xf1eb;" />
+                    <TextBlock FontFamily="{DynamicResource FontAwesome}"
+                               FontWeight="Black"
+                               Foreground="Black"
+                               Text="&#xf242;" />
+                </StackPanel>
+            </Grid>
+
+            <!--  Scend Colum  -->
+            <ScrollViewer Name="CardScrollViewer"
+                          Grid.Row="1"
+                          Width="1000"
+                          Height="350"
+                          property:ScrollViewerBehavior.ShiftWheelScroll="True"
+                          HorizontalScrollBarVisibility="Hidden"
+                          VerticalScrollBarVisibility="Disabled">
+                <StackPanel Name="GameCardContainer"
+                            Orientation="Horizontal"
+                            Spacing="10">
+
+                    <GameCardButton Command="{Binding NavigationToCupHeadGamePageCommand}"
+                                    GameName="CupHEad"
+                                    GamePicture="avares://GameLauncher/Wallpaper/CapHead.png" />
+                    <GameCardButton Command="{Binding NavigationToSuperMarioPageCommand}"
+                                    GameName="SuperMarioWorld"
+                                    GamePicture="avares://GameLauncher/Wallpaper/SuperMarioWorld2.png" />
+                    <GameCardButton Command="{Binding NavigationToSuperMarioWorld2PageCommand}"
+                                    GameName="SuperMarioWorld 2"
+                                    GamePicture="avares://GameLauncher/Wallpaper/SuareMaliao.png" />
+                    <GameCardButton Command="{Binding NavigationToDustForcePageCommand}"
+                                    GameName="DustForce "
+                                    GamePicture="avares://GameLauncher/Wallpaper/DustForce.png" />
+                    <GameCardButton Command="{Binding NavigationToWildWoodsPageCommand}"
+                                    GameName="WILDWoods"
+                                    GamePicture="avares://GameLauncher/Wallpaper/WildWoods.jpg" />
+                    <GameCardButton Command="{Binding NavigationToTheLegendOfZeidaPageCommand}"
+                                    GameName="The Legend of Zelda"
+                                    GamePicture="avares://GameLauncher/Wallpaper/TheLegendofZelda.png" />
+                    <GameCardButton Command="{Binding NavigationToSilkSongPageCommand}"
+                                    GameName="SilkSong"
+                                    GamePicture="avares://GameLauncher/Wallpaper/SilkSong.png" />
+                    <GameCardButton Command="{Binding NavigationToSuperMeatBoyPageCommand}"
+                                    GameName="SUPER MEAT BOY"
+                                    GamePicture="avares://GameLauncher/Wallpaper/SuperMeatBoy.png" />
+                </StackPanel>
+            </ScrollViewer>
+
+            <!--  No search results found.  -->
+            <Border Name="Border"
+                    Grid.Row="1"
+                    CornerRadius="10"
+                    IsVisible="False">
+                <StackPanel HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Orientation="Horizontal"
+                            Spacing="10">
+                    <TextBlock FontFamily="{DynamicResource FontAwesomeRegular}"
+                               FontSize="45"
+                               Foreground="#222222"
+                               Text="&#xf579;" />
+                    <TextBlock FontSize="45"
+                               Foreground="#222222"
+                               Text="No results found..." />
+                </StackPanel>
+            </Border>
+
+            <!--  Third Colum  -->
+            <Border Grid.Row="2"
+                    Width="670"
+                    Height="60"
+                    Margin="0,30,0,0"
+                    Background="#FFFFFF"
+                    BorderBrush="#FFFFFF"
+                    BorderThickness="1"
+                    BoxShadow="0 10 24 0 rgba(0,0,0,0.06), 0 2 6 0 rgba(0,0,0,0.03)"
+                    CornerRadius="35">
+
+                <UniformGrid Height="110"
+                             HorizontalAlignment="Center"
+                             VerticalAlignment="Center"
+                             ClipToBounds="False"
+                             Columns="10"
+                             ZIndex="100">
+
+                    <FunctionButton Margin="0,25,0,0"
+                                    ButtonName="NetWork"
+                                    Foreground="#9E5896"
+                                    IconPath="&#xf0ac;" />
+                    <FunctionButton Margin="0,25,0,0"
+                                    ButtonName="Chat"
+                                    Foreground="#FFEAAA"
+                                    IconPath="&#xf086;" />
+                    <FunctionButton Margin="0,25,0,0"
+                                    ButtonName="News"
+                                    Foreground="#84BF5A"
+                                    IconPath="&#xf1ea;" />
+                    <FunctionButton Margin="0,25,0,0"
+                                    ButtonName="Shop"
+                                    Foreground="#823137"
+                                    IconPath="&#xf218;" />
+                    <FunctionButton Margin="0,25,0,0"
+                                    ButtonName="GameShare"
+                                    Foreground="#D3FFF9"
+                                    IconPath="&#xe09a;" />
+                    <FunctionButton Margin="0,25,0,0"
+                                    ButtonName="Picture"
+                                    Foreground="#5D79BB"
+                                    IconPath="&#xf03e;" />
+                    <FunctionButton Margin="0,25,0,0"
+                                    ButtonName="Game"
+                                    Foreground="#616161"
+                                    IconPath="&#xf11b;" />
+                    <FunctionButton Margin="0,25,0,0"
+                                    ButtonName="File"
+                                    Foreground="#616161"
+                                    IconPath="&#xf570;" />
+                    <FunctionButton Margin="0,25,0,0"
+                                    ButtonName="Setting"
+                                    Command="{Binding NavigationToSettingPageCommand}"
+                                    Foreground="#616161"
+                                    IconPath="&#xf013;" />
+                    <FunctionButton Margin="0,25,0,0"
+                                    ButtonName="Close"
+                                    Command="{Binding CloseApplicationCommand}"
+                                    Foreground="#616161"
+                                    IconPath="&#xf011;" />
+                </UniformGrid>
+            </Border>
+
+
+        </Grid>
+
+    </Border>
+
+
+</UserControl>

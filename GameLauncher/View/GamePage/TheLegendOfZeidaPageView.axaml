@@ -1,0 +1,296 @@
+﻿<UserControl x:Class="GameLauncher.View.GamePage.TheLegendOfZeidaPageView"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:GameLauncher.ViewModel.GamePage"
+             Width="1100"
+             Height="600"
+             d:DesignHeight="600"
+             d:DesignWidth="1100"
+             x:DataType="vm:TheLegendOfZeidaPageViewModel"
+             mc:Ignorable="d">
+
+
+    <UserControl.Styles>
+        <Style Selector="Image#GameWallpaper">
+            <Setter Property="RenderTransformOrigin" Value="50%,50%" />
+            <Style.Animations>
+                <Animation Easing="CubicEaseOut"
+                           FillMode="Forward"
+                           Duration="0:0:0.8">
+                    <KeyFrame Cue="0%">
+                        <Setter Property="Opacity" Value="0.0" />
+                        <Setter Property="TranslateTransform.X" Value="-30" />
+                    </KeyFrame>
+                    <KeyFrame Cue="100%">
+                        <Setter Property="Opacity" Value="1.0" />
+                        <Setter Property="TranslateTransform.X" Value="0" />
+                    </KeyFrame>
+                </Animation>
+            </Style.Animations>
+        </Style>
+
+        <Style Selector="TextBlock#GameTitle">
+            <Style.Animations>
+                <Animation Delay="0:0:0.15"
+                           Easing="CubicEaseOut"
+                           FillMode="Forward"
+                           Duration="0:0:0.6">
+                    <KeyFrame Cue="0%">
+                        <Setter Property="Opacity" Value="0.0" />
+                        <Setter Property="TranslateTransform.Y" Value="25" />
+                    </KeyFrame>
+                    <KeyFrame Cue="100%">
+                        <Setter Property="Opacity" Value="1.0" />
+                        <Setter Property="TranslateTransform.Y" Value="0" />
+                    </KeyFrame>
+                </Animation>
+            </Style.Animations>
+        </Style>
+
+        <Style Selector="StackPanel#ExtraInfoArea">
+            <Style.Animations>
+                <Animation Delay="0:0:0.25"
+                           Easing="CubicEaseOut"
+                           FillMode="Forward"
+                           Duration="0:0:0.6">
+                    <KeyFrame Cue="0%">
+                        <Setter Property="Opacity" Value="0.0" />
+                        <Setter Property="TranslateTransform.Y" Value="25" />
+                    </KeyFrame>
+                    <KeyFrame Cue="100%">
+                        <Setter Property="Opacity" Value="1.0" />
+                        <Setter Property="TranslateTransform.Y" Value="0" />
+                    </KeyFrame>
+                </Animation>
+            </Style.Animations>
+        </Style>
+
+        <Style Selector="TextBlock#GameDesc">
+            <Style.Animations>
+                <Animation Delay="0:0:0.3"
+                           Easing="CubicEaseOut"
+                           FillMode="Forward"
+                           Duration="0:0:0.6">
+                    <KeyFrame Cue="0%">
+                        <Setter Property="Opacity" Value="0.0" />
+                        <Setter Property="TranslateTransform.Y" Value="25" />
+                    </KeyFrame>
+                    <KeyFrame Cue="100%">
+                        <Setter Property="Opacity" Value="1.0" />
+                        <Setter Property="TranslateTransform.Y" Value="0" />
+                    </KeyFrame>
+                </Animation>
+            </Style.Animations>
+        </Style>
+
+        <!--  将数据面板子项的动画合并到父级或统一控制，避免数据卡片内部文字与边框动画脱节  -->
+        <Style Selector="Border#DataCard">
+            <Style.Animations>
+                <Animation Delay="0:0:0.35"
+                           Easing="CubicEaseOut"
+                           FillMode="Forward"
+                           Duration="0:0:0.6">
+                    <KeyFrame Cue="0%">
+                        <Setter Property="Opacity" Value="0.0" />
+                        <Setter Property="TranslateTransform.Y" Value="20" />
+                    </KeyFrame>
+                    <KeyFrame Cue="100%">
+                        <Setter Property="Opacity" Value="1.0" />
+                        <Setter Property="TranslateTransform.Y" Value="0" />
+                    </KeyFrame>
+                </Animation>
+            </Style.Animations>
+        </Style>
+
+        <Style Selector="StackPanel#BtnArea">
+            <Style.Animations>
+                <Animation Delay="0:0:0.4"
+                           Easing="CubicEaseOut"
+                           FillMode="Forward"
+                           Duration="0:0:0.6">
+                    <KeyFrame Cue="0%">
+                        <Setter Property="Opacity" Value="0.0" />
+                        <Setter Property="TranslateTransform.Y" Value="20" />
+                    </KeyFrame>
+                    <KeyFrame Cue="100%">
+                        <Setter Property="Opacity" Value="1.0" />
+                        <Setter Property="TranslateTransform.Y" Value="0" />
+                    </KeyFrame>
+                </Animation>
+            </Style.Animations>
+        </Style>
+    </UserControl.Styles>
+
+    <Border x:Name="RootBorder"
+            Background="#F3F3F3"
+            ClipToBounds="True"
+            CornerRadius="20">
+
+        <Grid ColumnDefinitions="*,*">
+
+            <!--  Left Column: Game Image  -->
+            <Image Name="GameWallpaper"
+                   Grid.Column="0"
+                   Opacity="0"
+                   Source="avares://GameLauncher/Wallpaper/TheLegendofZelda.png"
+                   Stretch="UniformToFill">
+                <Image.RenderTransform>
+                    <TranslateTransform />
+                </Image.RenderTransform>
+            </Image>
+
+            <!--  Right Column: Premium Details Area  -->
+            <Grid Grid.Column="1"
+                  Margin="48,50,48,45"
+                  RowDefinitions="Auto, Auto, *, Auto">
+
+                <!--  1. 头部标题：微调了字样格式  -->
+                <TextBlock Name="GameTitle"
+                           Grid.Row="0"
+                           Margin="0,0,0,12"
+                           Classes="PrimaryTitle"
+                           Opacity="0"
+                           Text="Super Mario World">
+                    <TextBlock.RenderTransform>
+                        <TranslateTransform />
+                    </TextBlock.RenderTransform>
+                </TextBlock>
+
+                <!--  2. 标签栏与元数据：修改为马里奥核心属性  -->
+                <StackPanel Name="ExtraInfoArea"
+                            Grid.Row="1"
+                            Margin="0,0,0,24"
+                            Opacity="0"
+                            Spacing="16">
+                    <StackPanel.RenderTransform>
+                        <TranslateTransform />
+                    </StackPanel.RenderTransform>
+
+                    <!--  马里奥专属标签  -->
+                    <StackPanel Orientation="Horizontal"
+                                Spacing="8">
+                        <Border Padding="8,4"
+                                Background="#E5E5EA"
+                                CornerRadius="6">
+                            <TextBlock FontSize="11"
+                                       FontWeight="Bold"
+                                       Foreground="#48484A"
+                                       LetterSpacing="0.5"
+                                       Text="PLATFORMER" />
+                        </Border>
+                        <Border Padding="8,4"
+                                Background="#E5E5EA"
+                                CornerRadius="6">
+                            <TextBlock FontSize="11"
+                                       FontWeight="Bold"
+                                       Foreground="#48484A"
+                                       LetterSpacing="0.5"
+                                       Text="ADVENTURE" />
+                        </Border>
+                        <Border Padding="8,4"
+                                Background="#E5E5EA"
+                                CornerRadius="6">
+                            <TextBlock FontSize="11"
+                                       FontWeight="Bold"
+                                       Foreground="#48484A"
+                                       LetterSpacing="0.5"
+                                       Text="FAMILY-FRIENDLY" />
+                        </Border>
+                    </StackPanel>
+
+                    <!--  分隔线  -->
+                    <Rectangle Height="1"
+                               HorizontalAlignment="Stretch"
+                               Fill="#D1D1D6" />
+                </StackPanel>
+
+                <!--  3. 中间内容：马里奥定制文案 + 数据面板  -->
+                <ScrollViewer Grid.Row="2"
+                              VerticalScrollBarVisibility="Auto">
+                    <StackPanel Spacing="28">
+                        <!--  游戏简介  -->
+                        <TextBlock Name="GameDesc"
+                                   Classes="SecondaryTitle"
+                                   Foreground="#48484A"
+                                   LineHeight="24"
+                                   Opacity="0"
+                                   Text="Super Mario is a timeless platforming masterpiece that combines pure, nostalgic joy with brilliantly imaginative level design. Developed by Nintendo, it stands out as a living, breathing celebration of gaming history where players must run, jump, and power-up their way through a series of vibrantly charming worlds."
+                                   TextWrapping="Wrap">
+                            <TextBlock.RenderTransform>
+                                <TranslateTransform />
+                            </TextBlock.RenderTransform>
+                        </TextBlock>
+
+                        <!--  玩家个人数据面板  -->
+                        <Border Name="DataCard"
+                                Padding="16,14"
+                                Background="#EAEAEA"
+                                CornerRadius="12"
+                                Opacity="0">
+                            <Border.RenderTransform>
+                                <TranslateTransform />
+                            </Border.RenderTransform>
+                            <Grid ColumnDefinitions="*, *">
+                                <!--  左侧数据：游玩时间  -->
+                                <StackPanel Grid.Column="0"
+                                            HorizontalAlignment="Center"
+                                            Spacing="4">
+                                    <TextBlock FontSize="10"
+                                               FontWeight="SemiBold"
+                                               Foreground="#8E8E93"
+                                               LetterSpacing="0.5"
+                                               Text="TIME PLAYED" />
+                                    <!--  可在后期绑定实际数据  -->
+                                    <TextBlock FontSize="16"
+                                               FontWeight="Bold"
+                                               Foreground="#1C1C1E"
+                                               Text="42.8 Hours" />
+                                </StackPanel>
+                                <!--  右侧数据：成就解锁/收集要素  -->
+                                <StackPanel Grid.Column="1"
+                                            HorizontalAlignment="Center"
+                                            Spacing="4">
+                                    <TextBlock FontSize="10"
+                                               FontWeight="SemiBold"
+                                               Foreground="#8E8E93"
+                                               LetterSpacing="0.5"
+                                               Text="STARS COLLECTED" />
+                                    <!--  马里奥系列更适合用星星/收集品代替常规成就感  -->
+                                    <TextBlock FontSize="16"
+                                               FontWeight="Bold"
+                                               Foreground="#1C1C1E"
+                                               Text="96 / 120" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <!--  4. 底部：操作按钮区（保持居中对齐）  -->
+                <StackPanel Name="BtnArea"
+                            Grid.Row="3"
+                            Margin="0,24,0,0"
+                            HorizontalAlignment="Center"
+                            Opacity="0"
+                            Orientation="Horizontal"
+                            Spacing="20">
+                    <StackPanel.RenderTransform>
+                        <TranslateTransform />
+                    </StackPanel.RenderTransform>
+
+                    <Button Width="180"
+                            Classes="GameCancelButton"
+                            Command="{Binding GoBackToMainPageCommand}"
+                            Content="Return" />
+                    <Button Width="180"
+                            Classes="GameButton"
+                            Content="Start Game" />
+                </StackPanel>
+            </Grid>
+
+        </Grid>
+    </Border>
+
+</UserControl>

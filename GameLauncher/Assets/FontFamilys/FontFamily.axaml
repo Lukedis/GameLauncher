@@ -1,0 +1,8 @@
+﻿<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!--  Add Resources Here  -->
+    <FontFamily x:Key="FontAwesome">avares://GameLauncher/Assets/Fonts/Font Awesome 7 Free-Solid-900.otf#Font Awesome 7 Free Solid</FontFamily>
+    <FontFamily x:Key="FontAwesomeRegular">avares://GameLauncher/Assets/Fonts/Font Awesome 7 Free-Regular-400.otf#Font Awesome 7 Free</FontFamily>
+    <FontFamily x:Key="Orbitron">avares://GameLauncher/Assets/Fonts/Orbitron-Regular.ttf#Orbitron</FontFamily>
+    <FontFamily x:Key="FrizFont">avares://GameLauncher/Assets/Fonts/friz-quadrata-regular-os-5870333951e7c.ttf#Friz Quadrata</FontFamily>
+</ResourceDictionary>

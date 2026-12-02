@@ -1,0 +1,55 @@
+﻿<UserControl x:Class="GameLauncher.View.GamePage.SettingPageView"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:GameLauncher.ViewModel.GamePage"
+             Width="1100"
+             Height="600"
+             d:DesignHeight="600"
+             d:DesignWidth="1100"
+             x:DataType="vm:SettingPageViewModel"
+             mc:Ignorable="d">
+    <UserControl.Styles>
+        <Style Selector="Border#RootBorder">
+            <Style.Animations>
+                <Animation Easing="CubicEaseOut"
+                           FillMode="Forward"
+                           Duration="0:0:1">
+                    <KeyFrame Cue="0%">
+                        <Setter Property="Opacity" Value="0" />
+                        <Setter Property="TranslateTransform.Y" Value="50" />
+                    </KeyFrame>
+                    <KeyFrame Cue="100%">
+                        <Setter Property="Opacity" Value="1" />
+                        <Setter Property="TranslateTransform.Y" Value="0" />
+                    </KeyFrame>
+                </Animation>
+            </Style.Animations>
+        </Style>
+
+    </UserControl.Styles>
+
+    <Border Name="RootBorder"
+            Padding="20"
+            Background="#F3F3F3"
+            CornerRadius="20">
+        <StackPanel HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Orientation="Vertical"
+                    Spacing="20">
+            <TextBlock HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
+                       FontSize="50"
+                       Foreground="Black"
+                       Text="Hello Word!" />
+            <Button Background="Beige"
+                    Command="{Binding GoBackCommand}"
+                    Content="Return"
+                    CornerRadius="10"
+                    FontSize="20"
+                    Foreground="Black" />
+        </StackPanel>
+    </Border>
+
+</UserControl>

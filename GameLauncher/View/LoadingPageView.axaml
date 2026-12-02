@@ -1,0 +1,185 @@
+﻿<UserControl x:Class="GameLauncher.View.LoadingPageView"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:design="using:GameLauncher.Design"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:GameLauncher.ViewModel"
+             Width="1100"
+             Height="600"
+             d:DataContext="{x:Static design:DesignData.LoadingPageViewModel}"
+             d:DesignHeight="600"
+             d:DesignWidth="1100"
+             x:DataType="vm:LoadingPageViewModel"
+             mc:Ignorable="d">
+
+    <UserControl.Styles>
+        <Style Selector="Border#MainPanel">
+            <Style.Animations>
+                <Animation FillMode="Forward"
+                           IterationCount="1"
+                           Duration="0:0:0.8">
+                    <KeyFrame KeyTime="0:0:0">
+                        <Setter Property="Opacity" Value="0" />
+                    </KeyFrame>
+                    <KeyFrame KeyTime="0:0:0.8">
+                        <Setter Property="Opacity" Value="1" />
+                    </KeyFrame>
+                </Animation>
+            </Style.Animations>
+        </Style>
+
+        <Style Selector="TextBlock#GameIcon">
+            <Style.Animations>
+                <Animation Delay="0:0:0.4"
+                           Easing="CubicEaseOut"
+                           FillMode="Forward"
+                           IterationCount="1"
+                           Duration="0:0:2.0">
+                    <KeyFrame KeyTime="0:0:0">
+                        <Setter Property="Opacity" Value="0" />
+                        <Setter Property="TranslateTransform.X" Value="0" />
+                    </KeyFrame>
+                    <KeyFrame KeyTime="0:0:0.6">
+                        <Setter Property="Opacity" Value="1" />
+                        <Setter Property="TranslateTransform.X" Value="0" />
+                    </KeyFrame>
+                    <KeyFrame KeyTime="0:0:0.9">
+                        <Setter Property="TranslateTransform.X" Value="0" />
+                    </KeyFrame>
+                    <KeyFrame KeyTime="0:0:2.0">
+                        <Setter Property="TranslateTransform.X" Value="-140" />
+                    </KeyFrame>
+                </Animation>
+            </Style.Animations>
+        </Style>
+
+        <Style Selector="StackPanel#GameDescription">
+            <Style.Animations>
+                <Animation Delay="0:0:1.3"
+                           Easing="CubicEaseOut"
+                           FillMode="Forward"
+                           IterationCount="1"
+                           Duration="0:0:0.7">
+                    <KeyFrame KeyTime="0:0:0">
+                        <Setter Property="Opacity" Value="0" />
+                        <Setter Property="TranslateTransform.X" Value="10" />
+                    </KeyFrame>
+                    <KeyFrame KeyTime="0:0:0.7">
+                        <Setter Property="Opacity" Value="1" />
+                        <Setter Property="TranslateTransform.X" Value="60" />
+                    </KeyFrame>
+                </Animation>
+            </Style.Animations>
+        </Style>
+
+        <Style Selector="StackPanel#LoadingArea">
+            <Style.Animations>
+                <Animation Delay="0:0:1.7"
+                           Easing="CubicEaseOut"
+                           FillMode="Forward"
+                           IterationCount="1"
+                           Duration="0:0:0.8">
+                    <KeyFrame KeyTime="0:0:0">
+                        <Setter Property="Opacity" Value="0" />
+                        <Setter Property="TranslateTransform.Y" Value="20" />
+                    </KeyFrame>
+                    <KeyFrame KeyTime="0:0:0.8">
+                        <Setter Property="Opacity" Value="1" />
+                        <Setter Property="TranslateTransform.Y" Value="0" />
+                    </KeyFrame>
+                </Animation>
+            </Style.Animations>
+        </Style>
+    </UserControl.Styles>
+
+    <Border Name="MainPanel"
+            Padding="30"
+            Background="#F4F4F6"
+            CornerRadius="24"
+            Opacity="0">
+
+        <Border BoxShadow="0 10 30 0 #20000000"
+                ClipToBounds="True"
+                CornerRadius="16">
+
+            <Border.Background>
+                <RadialGradientBrush Center="50%,50%" RadiusX="60%" RadiusY="60%">
+                    <GradientStop Offset="0" Color="#FFFFFF" />
+                    <GradientStop Offset="1" Color="#EAEAEF" />
+                </RadialGradientBrush>
+            </Border.Background>
+
+            <Grid RowDefinitions="*, Auto">
+
+                <Grid Grid.Row="0"
+                      Margin="0,60,0,0"
+                      HorizontalAlignment="Center"
+                      VerticalAlignment="Center">
+
+                    <TextBlock Name="GameIcon"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               FontFamily="{DynamicResource FontAwesome}"
+                               FontSize="90"
+                               Foreground="#2C2C2E"
+                               Opacity="0"
+                               Text="{Binding GameIconCode}">
+                        <TextBlock.RenderTransform>
+                            <TranslateTransform X="0" Y="0" />
+                        </TextBlock.RenderTransform>
+                    </TextBlock>
+
+                    <StackPanel Name="GameDescription"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Opacity="0"
+                                Orientation="Vertical"
+                                Spacing="8">
+                        <StackPanel.RenderTransform>
+                            <TranslateTransform X="0" Y="0" />
+                        </StackPanel.RenderTransform>
+
+                        <TextBlock FontSize="26"
+                                   FontWeight="Bold"
+                                   Foreground="#1C1C1E"
+                                   LetterSpacing="1"
+                                   Text="{Binding GameTitle}" />
+
+                        <TextBlock FontSize="14"
+                                   FontWeight="Medium"
+                                   Foreground="#636366"
+                                   Text="{Binding GamePlatform}" />
+                    </StackPanel>
+                </Grid>
+
+                <StackPanel Name="LoadingArea"
+                            Grid.Row="1"
+                            Margin="0,0,0,60"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Bottom"
+                            Opacity="0"
+                            Spacing="12">
+                    <StackPanel.RenderTransform>
+                        <TranslateTransform X="0" Y="0" />
+                    </StackPanel.RenderTransform>
+
+                    <ProgressBar Width="240"
+                                 Height="4"
+                                 Background="#E5E5EA"
+                                 Foreground="#3B82F6"
+                                 IsIndeterminate="True" />
+
+                    <TextBlock HorizontalAlignment="Center"
+                               FontSize="11"
+                               FontWeight="SemiBold"
+                               Foreground="#8E8E93"
+                               LetterSpacing="2"
+                               Text="{Binding LoadingStatus}" />
+                </StackPanel>
+
+            </Grid>
+        </Border>
+    </Border>
+
+</UserControl>

@@ -1,0 +1,41 @@
+﻿<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Design.PreviewWith>
+        <Border Padding="20">
+            <!--  Add Controls for Previewer Here  -->
+            <TextBox VerticalContentAlignment="Center"
+                     Classes="SearchBox"
+                     PlaceholderText="Serach..">
+                <TextBox.InnerLeftContent>
+                    <PathIcon Width="18"
+                              Height="18"
+                              Margin="8,0,4,0"
+                              Data="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"
+                              Foreground="#888888" />
+                </TextBox.InnerLeftContent>
+            </TextBox>
+        </Border>
+    </Design.PreviewWith>
+
+    <!--  Add Styles Here  -->
+    <Style Selector="TextBox.SearchBox">
+        <Setter Property="CornerRadius" Value="15" />
+        <Setter Property="Background" Value="#FFFFFF" />
+        <Setter Property="PlaceholderForeground" Value="#757575" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Foreground" Value="Black" />
+        <Setter Property="BorderBrush" Value="#FFFFFF" />
+    </Style>
+    <Style Selector="TextBox.SearchBox /template/ Border#PART_BorderElement">
+        <Setter Property="BoxShadow" Value="0 10 24 0 #4FFFFFFF" />
+    </Style>
+    <Style Selector="TextBox.SearchBox:pointerover /template/ Border#PART_BorderElement">
+        <Setter Property="Background" Value="{TemplateBinding Background}" />
+    </Style>
+    <Style Selector="TextBox.SearchBox:focus:pointerover /template/ Border#PART_BorderElement">
+        <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="TextBox.SearchBox:focus /template/ Border#PART_BorderElement">
+        <Setter Property="Background" Value="{TemplateBinding Background}" />
+    </Style>
+</Styles>
